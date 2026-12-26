@@ -3,7 +3,7 @@ project:
   title:        "SNES/NES Receiver"      # Project title
   author:       "Kwashie Andoh, James Ashie Kotey"      # Your name
   discord:      "Enjimneering"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  " A simple receiver for reading the button states from the SNES or NES Controllers"      # One line description of what your project does
+  description:  "TinyQV peripheral that reads the buttons of a SNES or NES controller"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     64000000  # Clock frequency in Hz (or 0 if not applicable)
 
