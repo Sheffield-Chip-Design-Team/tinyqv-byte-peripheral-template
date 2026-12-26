@@ -1,37 +1,14 @@
-# Sample testbench for a Tiny Tapeout project
+# Tests
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+[cocotb](https://docs.cocotb.org/en/stable/) tests, run with Icarus Verilog 12 or earlier. The versions in `requirements.txt` matter: the tests need cocotb 1.9.
 
-## Setting up
-
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
-
-## How to run
-
-To run the RTL simulation:
+`test_nes` presses random buttons on a model NES controller (`nes.py`) and checks the registers through the SPI test harness (`tqv.py`). The SNES path is not covered here: it was checked on an FPGA.
 
 ```sh
+pip install -r requirements.txt
 make -B
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+The waveform is written to `tb.vcd`. Open it with `gtkwave tb.vcd tb.gtkw`, or with [Surfer](https://surfer-project.org).
 
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-## How to view the VCD file
-
-Using GTKWave
-```sh
-gtkwave tb.vcd tb.gtkw
-```
-
-Using Surfer
-```sh
-surfer tb.vcd
-```
+To test the finished layout instead of the RTL, harden the project, copy its gate-level netlist here as `gate_level_netlist.v`, and run `make -B GATES=yes`. The `gds` workflow does this automatically.
